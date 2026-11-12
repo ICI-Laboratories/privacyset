@@ -49,7 +49,7 @@ Talent Map opera bajo dos modalidades claramente diferenciadas:
 Para habilitar sus funciones operativas, la aplicación móvil solicita únicamente los siguientes permisos:
 
 ### Cámara (`android.permission.CAMERA`)
-- **Finalidad exclusiva:** Escanear en tiempo real los códigos QR identificadores colocados en la entrada de las aulas y laboratorios (formato `talentmap://room/<id>`).
+- **Finalidad exclusiva:** Escanear en tiempo real los códigos QR identificadores colocados en la entrada de las aulas y laboratorios (formato `talentmap://space/fime/<id>`).
 - **Procesamiento efímero en el dispositivo:** Los fotogramas de la cámara se analizan localmente en memoria para detectar el código QR. Talent Map **no toma fotografías, no graba video, no almacena imágenes en el dispositivo ni transmite contenido visual a ningún servidor**.
 - **Alternativa manual:** Todas las funciones de consulta y traslado pueden utilizarse seleccionando el aula directamente desde el mapa o la lista sin conceder el permiso de cámara.
 

@@ -49,7 +49,7 @@ Talent Map operates under two distinct modes:
 To enable its operational features, the mobile application requests only the following permissions:
 
 ### Camera (`android.permission.CAMERA`)
-- **Exclusive purpose:** Scan physical QR codes posted at classroom and laboratory entrances (formatted as `talentmap://room/<id>`).
+- **Exclusive purpose:** Scan physical QR codes posted at classroom and laboratory entrances (formatted as `talentmap://space/fime/<id>`).
 - **Ephemeral on-device processing:** Camera frames are analyzed locally in memory strictly to detect QR codes. Talent Map **does not take photographs, record video, store images on the device, or transmit visual content to any server**.
 - **Manual alternative:** Every lookup and room transfer action can also be performed by selecting the classroom directly from the campus map or room list without granting camera access.
 
