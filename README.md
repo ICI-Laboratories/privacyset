@@ -24,6 +24,7 @@ Cada servicio cuenta con una política específica e independiente, accesible en
 | **SARA Eventos** | Gestión de agendas, simposios y semanas académicas (ej. *TecnoFIME*), inscripciones, listas de espera, control de aforos, comités organizadores y folios de constancias. | [`/sara-eventos/`](https://privacy.ici-labs.com/sara-eventos/) | [`/en/sara-eventos/`](https://privacy.ici-labs.com/en/sara-eventos/) |
 | **SARA MD** | Editor Markdown para Android y iOS con fórmulas LaTeX y diagramas Mermaid. Modelo *local-first*; las copias exportadas o del sistema operativo requieren gestión separada. | [`/sara-md/`](https://privacy.ici-labs.com/sara-md/) | [`/en/sara-md/`](https://privacy.ici-labs.com/en/sara-md/) |
 | **InSituLab** | Registro y geoetiquetado bajo demanda para visitas escolares de campo. Modelo *offline-first* educativo. | [`/insitulab/`](https://privacy.ici-labs.com/insitulab/) | [`/en/insitulab/`](https://privacy.ici-labs.com/en/insitulab/) |
+| **Talent Map** | Disponibilidad de aulas en tiempo real, mapa del campus y coordinación de traslados de grupo mediante códigos QR en FIME Coquimatlán. | [`/talentmap/`](https://privacy.ici-labs.com/talentmap/) | [`/en/talentmap/`](https://privacy.ici-labs.com/en/talentmap/) |
 
 ---
 
