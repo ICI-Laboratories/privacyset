@@ -6,14 +6,17 @@ Las páginas eran públicas y navegables, pero NO estaban listas para presentars
 
 El operador confirmó que el club decide y opera por su cuenta y autorizó identificar a **Pedro Antonio Ibarra Facio** como responsable. Tras la primera revisión, autorizó expresamente publicar el domicilio de su último mensaje. Ese dato sustituye cualquier dirección anterior y se mantiene en una única fuente de contenido: `src/data/controller.ts` del repositorio privacyset. No se copia el domicilio en este informe. La publicación discreta en los avisos no implica confidencialidad.
 
-## Google: observado y pendiente
+## Google: estado actualizado al 29 de octubre de 2026
 
-- Proyecto `ici-identity-mail`, cuenta del laboratorio: el Centro de verificación indica que no requiere verificación porque sigue en estado **Prueba**. Eso NO significa aprobación de producción.
-- Observado en Información de marca: nombre público **ICI Identity Mail**, soporte del laboratorio, dominio autorizado **ici-labs.com**, pero los tres campos de homepage, política y términos están vacíos. Estar en dominios autorizados no acredita por sí solo propiedad en Search Console. Completar esos campos y verificar propiedad con Owner/Editor.
-- Homepage prevista: `https://auth.ici-labs.com/`; política canónica: `https://privacy.ici-labs.com/sara-id/`; términos: `https://auth.ici-labs.com/terms`.
-- `gmail.send` es sensible, no restringido. La revisión de marca no sustituye a la revisión del uso del scope. Preparar justificación y video si los solicita Google. No atribuir automáticamente a este scope una auditoría CASA.
-- Completar la revisión aplicable y el paso a producción; renovar conexión del remitente después. No se cambiaron scopes, credenciales, estado de publicación ni se envió una solicitud de revisión durante este trabajo.
-- La condición de uso interno de Google Workspace no se deduce de ser club escolar; una cuenta Gmail personal no convierte el proyecto en aplicación interna de una organización Workspace.
+- Proyecto `ici-identity-mail`, cuenta del laboratorio: audiencia externa **En producción**. El estado de Prueba y los enlaces vacíos descritos en la revisión inicial quedaron superados el 28 de octubre por la noche. Publicación no equivale a aprobación de Google.
+- Guardados en Información de marca: nombre público **SARA ID Mail** (antes **ICI Identity Mail**), soporte del laboratorio, dominio autorizado **ici-labs.com**, homepage `https://auth.ici-labs.com/`, política `https://privacy.ici-labs.com/sara-id/` y términos `https://auth.ici-labs.com/terms`. El cliente técnico conserva el nombre **ICI Identity Mail Backend**. La consola confirmó que se guardaron los cambios de marca.
+- Avisos SARA ID ES/EN alineados y publicados con **SARA ID Mail**, conservando **ICI Identity Mail Backend** como cliente técnico y fecha **29 de octubre de 2026**. Build de 15 páginas correcto; se desplegaron únicamente los dos HTML afectados. Ambos comprobados por HTTP y la sección de correo ES también en Chrome. Respaldo previo: `/home/peter/privacy-review-backup-20261029/site-before-mail-name.tar.gz`.
+- Se subió el logo oficial de SARA por autorización del operador. El primer chequeo automático encontró dos problemas: homepage sin propiedad acreditada y logo que no identificaba inequívocamente la marca. Después se reemplazó el isotipo por la variante oficial con nombre SARA visible (`sara_logo_horizontal_prisma_claro.svg` convertido a PNG) y se guardó el nuevo nombre público. Estos cambios no se consideran aprobación de marca.
+- Por autorización del operador se guardó el registro TXT de verificación en Cloudflare; Search Console mostró **Propiedad verificada** de `ici-labs.com` mediante **Proveedor DNS** para `icilaboratories@gmail.com`. La preparación inicial del TXT sin guardar quedó superada. No se transfirió el registro del dominio ni se concedió a Google acceso a la cuenta Cloudflare. Conservar el TXT de verificación.
+- Queda esperar las 24 horas indicadas por Google antes de reintentar la comprobación de marca y completar la revisión de marca/scopes aplicable. No se afirma que el plazo haya transcurrido, que una solicitud de revisión se haya enviado ni que exista nueva aprobación de Google.
+- El Centro de verificación indica acceso a datos sin verificar y exige completar la marca antes de solicitar la revisión de scopes. `gmail.send` es sensible, no restringido. Preparar justificación y video si los solicita Google; no atribuir automáticamente a este scope una auditoría CASA.
+- Buzón `icilaboratories@gmail.com` reconectado después de publicar: `connected`, credencial de renovación presente y permiso exclusivo `gmail.send`. El envío administrativo renovó el token y Gmail lo aceptó a las 23:57:42 del 28 de octubre, hora de México. Recepción comprobada en la bandeja del mismo buzón; asunto **SARA ID — Prueba de conexión Gmail API**, ID proveedor `1a1863c51a742bb9`. Fue una prueba directa, no un nuevo job de outbox.
+- La condición de uso interno de Google Workspace no se deduce de ser club escolar; una cuenta Gmail personal no convierte el proyecto en aplicación interna de una organización Workspace. El servidor conserva su configuración `development`; pasar OAuth a producción no cambia ese entorno.
 
 ## Correcciones realizadas
 
@@ -98,14 +101,14 @@ Validación y publicación: build de 15 páginas y `git diff --check` correctos;
 
 ## Dominio, accesos y centralización
 
-Revisión de sólo lectura en el perfil de Chrome indicado por el operador. No se modificaron DNS, permisos, propietario, registrante, pagos ni estado de transferencia.
+La revisión inicial en el perfil de Chrome fue de sólo lectura. Posteriormente, por autorización expresa del operador, se añadió un TXT a la zona Cloudflare y se acreditó la propiedad de `ici-labs.com` en Search Console a la cuenta del laboratorio. No se modificaron propietario o registrante del dominio, pagos ni estado de transferencia, ni se concedió acceso a Google dentro de Cloudflare.
 
 | Capa | Estado observado | Recomendación |
 | --- | --- | --- |
 | Registro y renovación | Squarespace; Pedro Antonio Ibarra Facio figura como único propietario en Permisos | Delegar acceso al laboratorio mediante una cuenta propia antes de decidir una transferencia |
 | DNS autoritativo | Cloudflare (`hazel.ns.cloudflare.com` y `milan.ns.cloudflare.com`) | Mantener la zona existente |
 | Publicación de servicios | Nueve túneles en la cuenta Cloudflare actual; registros de auth, privacy, fime y demás servicios presentes | Conservar cuenta y túneles; asignar miembros y alcance necesario |
-| Proyecto OAuth de correo | Proyecto `ici-identity-mail`, cuenta del laboratorio, estado Prueba | Verificar propiedad del dominio con una cuenta Owner/Editor del proyecto y completar marca |
+| Proyecto OAuth de correo | Proyecto `ici-identity-mail`, nombre público SARA ID Mail, En producción; dominio verificado en Search Console, marca y acceso a datos aún sin aprobación | Esperar el plazo indicado por consola, repetir comprobación de marca con nombre/logo actualizados y completar marca antes de revisión de scope |
 
 Squarespace muestra renovación automática activa, privacidad WHOIS y bloqueo del dominio activos. En la revisión mostraba vencimiento el 7 de enero de 2027 y cobro previsto de MXN 360 el 23 de diciembre de 2026. Son datos observados, no una garantía de precio futuro. La pantalla DNS advierte que no hay MX para correo `@ici-labs.com`; esto no impide enviar desde el buzón Gmail actual. Contratar correo con dominio propio sería una decisión adicional.
 
@@ -113,7 +116,7 @@ Centralizar significa documentar responsables, renovación, recuperación y acce
 
 Transferir el registro a Cloudflare es opcional y podría consolidar facturación; requiere revisar elegibilidad e importe concreto. No mover la zona a otra cuenta sólo para cambiar quién la administra. Si se decide transferir pronto, revisar antes los bloqueos de 60 días aplicables: cambios de contacto del registrante pueden afectar la elegibilidad. Una transferencia de propietario dentro de Squarespace es otra operación y tiene efectos propios sobre permisos y pago.
 
-Orden sugerido: verificar dominio para Google; acordar y delegar accesos; guardar inventario y respaldo de zona/túneles; comparar renovación y precio de transferencia; ejecutar sólo la operación elegida y verificar continuidad de los servicios. Google no exige trasladar el registrador ni que éste use el mismo correo que el proyecto OAuth.
+La verificación de dominio para Google ya quedó completada. Los pasos de centralización que continúan propuestos son acordar y delegar accesos, guardar inventario y respaldo de zona/túneles y comparar renovación y precio de transferencia; ejecutar sólo la operación elegida y verificar continuidad de los servicios. Google no exige trasladar el registrador ni que éste use el mismo correo que el proyecto OAuth. La acreditación en Search Console no transfiere el dominio ni aprueba la marca OAuth.
 
 Fuentes oficiales:
 

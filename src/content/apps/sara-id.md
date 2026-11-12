@@ -2,7 +2,7 @@
 title: "SARA ID — Cuenta SARA"
 shortDescription: "Servicio central de identidad, credenciales protegidas, sesiones unificadas y acceso seguro a las aplicaciones de ICI Laboratories."
 category: "Identidad y Autenticación"
-lastUpdated: "28 de octubre de 2026"
+lastUpdated: "29 de octubre de 2026"
 platforms: ["Web", "Android", "iOS", "API"]
 developer: "ICI Laboratories"
 contactEmail: "icilaboratories@gmail.com"
@@ -48,9 +48,9 @@ Cuando eliges acceder con Google, SARA ID recibe datos básicos de identidad: id
 
 Los datos de identidad vinculada se guardan en la base de SARA ID. Puedes consultar las conexiones y opciones de desvinculación disponibles en tu cuenta. Desvincular un proveedor no borra automáticamente la Cuenta SARA ni sus datos históricos. También puedes gestionar el permiso desde tu cuenta Google. No desvincules tu único método de acceso sin disponer de una alternativa.
 
-## 04. Correo transaccional — ICI Identity Mail / ICI Identity Mail Backend
+## 04. Correo transaccional — SARA ID Mail / ICI Identity Mail Backend
 
-La aplicación de Google se presenta como **ICI Identity Mail** y su cliente técnico se denomina **ICI Identity Mail Backend**. Esta integración utiliza Gmail API con el permiso **gmail.send** para enviar verificaciones de correo, enlaces de recuperación y confirmaciones de cambio de contraseña desde **icilaboratories@gmail.com**. El administrador del buzón autoriza esta conexión; los usuarios que reciben mensajes no conceden acceso a sus propios buzones.
+La aplicación de Google se presenta como **SARA ID Mail** y su cliente técnico se denomina **ICI Identity Mail Backend**. Esta integración utiliza Gmail API con el permiso **gmail.send** para enviar verificaciones de correo, enlaces de recuperación y confirmaciones de cambio de contraseña desde **icilaboratories@gmail.com**. El administrador del buzón autoriza esta conexión; los usuarios que reciben mensajes no conceden acceso a sus propios buzones.
 
 Google procesa el remitente, destinatario y contenido del mensaje para enviarlo. El permiso no permite a esta integración leer la bandeja de entrada del destinatario ni del buzón operativo. Esta conexión no se utiliza para publicidad.
 

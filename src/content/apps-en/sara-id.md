@@ -2,7 +2,7 @@
 title: "SARA ID — SARA Account"
 shortDescription: "Core identity service, cryptographically protected credentials, unified sessions, and secure access across ICI Laboratories applications."
 category: "Identity & Authentication"
-lastUpdated: "28 October 2026"
+lastUpdated: "29 October 2026"
 platforms: ["Web", "Android", "iOS", "API"]
 developer: "ICI Laboratories"
 contactEmail: "icilaboratories@gmail.com"
@@ -48,9 +48,9 @@ When you choose Google sign-in, SARA ID receives basic identity data: Google ide
 
 Linked identity data are stored in SARA ID's database. You can review available connection and unlinking options in your account. Unlinking a provider does not automatically delete the SARA Account or historical records. You may also manage the permission in your Google account. Do not unlink your only sign-in method without an alternative.
 
-## 04. Transactional email — ICI Identity Mail / ICI Identity Mail Backend
+## 04. Transactional email — SARA ID Mail / ICI Identity Mail Backend
 
-The Google application is named **ICI Identity Mail**, and its technical client is **ICI Identity Mail Backend**. This integration uses Gmail API with **gmail.send** to send email verifications, recovery links and password-change confirmations from **icilaboratories@gmail.com**. The mailbox administrator authorizes this connection; recipients do not grant access to their own mailboxes.
+The Google application is named **SARA ID Mail**, and its technical client is **ICI Identity Mail Backend**. This integration uses Gmail API with **gmail.send** to send email verifications, recovery links and password-change confirmations from **icilaboratories@gmail.com**. The mailbox administrator authorizes this connection; recipients do not grant access to their own mailboxes.
 
 Google processes the sender, recipient and message content to deliver email. This permission does not let this integration read the recipient's or operational mailbox's inbox. This connection is not used for advertising.
 
