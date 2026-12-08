@@ -11,16 +11,16 @@ const isEn = lang === 'en';
   <p>
     {privacyController.name}, {isEn ? 'operating under the name' : 'operador bajo el nombre'} {privacyController.organization}.
   </p>
-  <div data-nosnippet>
-    <address>
-      <span class="contact-label">{isEn ? 'Address for notices:' : 'Domicilio para notificaciones:'}</span>
-      {privacyController.address}.
-    </address>
-  </div>
   <p>
     {isEn ? 'Privacy contact:' : 'Contacto de privacidad:'}{' '}
     <a href={`mailto:${privacyController.email}`}>{privacyController.email}</a>
   </p>
+  <div data-nosnippet>
+    <details>
+      <summary>{isEn ? 'Address for notices' : 'Domicilio para notificaciones'}</summary>
+      <address>{privacyController.address}.</address>
+    </details>
+  </div>
 </section>
 
 <style>
@@ -40,7 +40,19 @@ const isEn = lang === 'en';
     line-height: 1.4;
   }
   .controller-contact p { margin: 0.6rem 0; }
-  .controller-contact address { font: inherit; }
-  .contact-label { display: block; }
+  .controller-contact summary {
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    padding-block: 0.65rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .controller-contact summary:hover { color: var(--text-primary); }
+  .controller-contact address {
+    font: inherit;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--surface-border);
+  }
   .controller-contact a { text-decoration: underline; text-underline-offset: 3px; }
 </style>
