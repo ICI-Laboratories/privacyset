@@ -77,15 +77,15 @@ const switchLangHref = currentSlug === "privacy-requests"
       </div>
 
       {currentSlug && (
-        <a href={homeHref} class="nav-back-link" title={isEn ? "Back to Privacy Center home" : "Volver al inicio del Centro de Privacidad"}>
+        <a href={homeHref} class="nav-back-link" aria-label={isEn ? "Home" : "Inicio"} title={isEn ? "Back to Privacy Center home" : "Volver al inicio del Centro de Privacidad"}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
+            <path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z" />
           </svg>
           <span>{isEn ? "Home" : "Inicio"}</span>
         </a>
       )}
 
-      <ThemeToggle />
+      <ThemeToggle lang={lang} />
     </div>
   </div>
 </header>
@@ -200,6 +200,57 @@ const switchLangHref = currentSlug === "privacy-requests"
   @media (max-width: 760px) {
     .nav-links {
       display: none;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .topbar {
+      background-color: var(--bg);
+    }
+
+    .topbar-content {
+      padding-inline: 12px;
+      gap: 8px;
+    }
+
+    .brand-link {
+      gap: 6px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+    }
+
+    .brand-subline, .nav-back-link span {
+      display: none;
+    }
+
+    .topbar-actions {
+      flex-shrink: 0;
+      gap: 6px;
+    }
+
+    .nav-back-link, .lang-switch-box {
+      min-height: 44px;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .nav-back-link {
+      width: 44px;
+    }
+
+    .lang-switch-box {
+      gap: 0;
+    }
+
+    .lang-btn {
+      display: grid;
+      place-items: center;
+      min-width: 34px;
+      min-height: 42px;
     }
   }
 </style>

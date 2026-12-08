@@ -130,12 +130,14 @@ html {
   color: var(--text-primary);
   background-color: var(--bg);
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   min-height: 100vh;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   background-color: var(--bg);
@@ -207,7 +209,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 68px;
+  min-height: 68px;
 }
 
 .brand-link {
@@ -295,6 +297,7 @@ a:hover {
 /* Breadcrumbs */
 .breadcrumb-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;

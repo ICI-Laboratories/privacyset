@@ -1,8 +1,11 @@
 ---
-// ThemeToggle.astro
+interface Props {
+  lang: 'es' | 'en';
+}
+const isEn = Astro.props.lang === 'en';
 ---
 
-<button class="theme-btn" type="button" data-theme-toggle aria-label="Cambiar tema de color" aria-pressed="false">
+<button class="theme-btn" type="button" data-theme-toggle aria-label={isEn ? "Dark mode" : "Modo oscuro"} aria-pressed="false">
   <span class="theme-icon" aria-hidden="true">
     <!-- Sun icon -->
     <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -15,7 +18,7 @@
         d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
     </svg>
   </span>
-  <span class="theme-label" data-theme-label>Tema</span>
+  <span class="theme-label" data-theme-label>{isEn ? "Theme" : "Tema"}</span>
 </button>
 
 <style>
@@ -35,6 +38,17 @@
   :global(:root:not([data-theme="dark"])) .moon-icon {
     display: block;
   }
+  @media (max-width: 920px) {
+    .theme-btn {
+      width: 44px;
+      min-height: 44px;
+      justify-content: center;
+      padding: 0;
+    }
+    .theme-label {
+      display: none;
+    }
+  }
 </style>
 
 <script is:inline>
@@ -42,17 +56,23 @@
     const storageKey = "ici_privacy_theme";
     const root = document.documentElement;
 
+    const isEn = root.lang === "en";
     function applyTheme(theme) {
       root.setAttribute("data-theme", theme);
       const btn = document.querySelector("[data-theme-toggle]");
       const label = document.querySelector("[data-theme-label]");
       if (btn) btn.setAttribute("aria-pressed", theme === "dark");
-      if (label) label.textContent = theme === "dark" ? "Modo claro" : "Modo oscuro";
+      const action = theme === "dark"
+        ? (isEn ? "Light mode" : "Modo claro")
+        : (isEn ? "Dark mode" : "Modo oscuro");
+      if (label) label.textContent = action;
+      if (btn) btn.title = action;
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content", theme === "dark" ? "#090e13" : "#f8f7f4");
     }
 
-    const saved = localStorage.getItem(storageKey);
+    let saved;
+    try { saved = localStorage.getItem(storageKey); } catch { /* Storage unavailable */ }
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const initialTheme = saved || (prefersDark ? "dark" : "light");
     applyTheme(initialTheme);
@@ -63,14 +83,15 @@
         btn.addEventListener("click", () => {
           const current = root.getAttribute("data-theme") || "light";
           const next = current === "dark" ? "light" : "dark";
-          localStorage.setItem(storageKey, next);
+          saved = next;
+          try { localStorage.setItem(storageKey, next); } catch { /* Keep this page's theme */ }
           applyTheme(next);
         });
       }
     });
 
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-      if (!localStorage.getItem(storageKey)) {
+      if (!saved) {
         applyTheme(e.matches ? "dark" : "light");
       }
     });
