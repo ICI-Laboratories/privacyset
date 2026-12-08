@@ -18,9 +18,7 @@ interface SummaryData {
 interface Props {
   title: string;
   shortDescription: string;
-  category: string;
   lastUpdated: string;
-  platforms: string[];
   developer: string;
   collaboration?: string;
   summary?: SummaryData;
@@ -28,7 +26,6 @@ interface Props {
     supported: boolean;
     email?: string;
   };
-  offlineOnly?: boolean;
   slug: string;
   lang?: 'es' | 'en';
   headings: Heading[];
@@ -37,14 +34,11 @@ interface Props {
 const {
   title,
   shortDescription,
-  category,
   lastUpdated,
-  platforms,
   developer,
   collaboration,
   summary,
   accountDeletion,
-  offlineOnly,
   slug,
   lang = 'es',
   headings,
@@ -76,18 +70,6 @@ const servicesHref = isEn ? '/en/#services' : '/#servicios';
 
     <!-- Header Section of the Policy Document -->
     <header class="policy-header">
-      <div class="header-badges">
-        <span class="badge">{category}</span>
-        {platforms.map(p => (
-          <span class="badge badge-platform">{p}</span>
-        ))}
-        {offlineOnly && (
-          <span class="badge" style="background: rgba(14, 107, 71, 0.10); color: var(--sara-udec-green); border: 1px solid rgba(14, 107, 71, 0.20);">
-            {isEn ? "Local-first" : "Local-first"}
-          </span>
-        )}
-      </div>
-
       <h1 class="policy-main-title">{title}</h1>
       <p class="policy-lead">{shortDescription}</p>
 
@@ -305,13 +287,6 @@ const servicesHref = isEn ? '/en/#services' : '/#servicios';
     margin-bottom: 32px;
     padding-bottom: 28px;
     border-bottom: 1px solid var(--surface-border);
-  }
-
-  .header-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
   }
 
   .policy-main-title {
